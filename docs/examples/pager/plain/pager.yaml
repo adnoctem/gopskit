@@ -1,0 +1,11 @@
+source-dir: site
+output-dir: dist/pages
+site:
+  title: Project notes
+  description: A small portable website
+  base-url: https://example.org/project/
+  files:
+    - { path: README.md, to: index.html, render: markdown }
+    - { path: docs, to: docs, render: markdown }
+    - { path: assets, to: assets }
+    - { path: data.json, to: data.json, validate: json }

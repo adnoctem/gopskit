@@ -1,0 +1,26 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_binary", "go_library")
+
+go_library(
+    name = "pager_lib",
+    srcs = ["main.go"],
+    importpath = "github.com/adnoctem/gopskit/cmd/pager",
+    visibility = ["//visibility:private"],
+    x_defs = {
+        "github.com/adnoctem/gopskit/pkg/stamp.Version": "{STABLE_GOPSKIT_VERSION}",
+        "github.com/adnoctem/gopskit/pkg/stamp.BuildDate": "{BUILD_DATE}",
+        "github.com/adnoctem/gopskit/pkg/stamp.CommitSHA": "{GIT_COMMIT_SHA}",
+        "github.com/adnoctem/gopskit/pkg/stamp.Branch": "{GIT_BRANCH}",
+        "github.com/adnoctem/gopskit/pkg/stamp.Platform": "{PLATFORM}",
+        "github.com/adnoctem/gopskit/pkg/stamp.GoVersion": "{GO_VERSION}",
+    },
+    deps = [
+        "//internal/pager/app",
+        "//internal/pager/cmd",
+    ],
+)
+
+go_binary(
+    name = "pager",
+    embed = [":pager_lib"],
+    visibility = ["//visibility:public"],
+)

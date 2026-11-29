@@ -1,0 +1,44 @@
+# Save as config/pages/pager.yaml in a chart repository.
+# Materialize the historical publication separately; pager never fetches it.
+source-dir: ../..
+published-dir: ../../dist/published
+output-dir: ../../dist/pages
+site:
+  title: Example charts
+  description: Source documentation and published packages
+  base-url: https://example.org/charts/
+  repository:
+    url: https://code.example/project/blob/main/
+    path: .
+  files:
+    - {
+        from: source,
+        path: config/pages/README.md,
+        to: index.html,
+        render: markdown,
+      }
+    - { from: published, path: index.yaml, to: index.yaml }
+    - { from: source, path: LICENSE, to: LICENSE }
+  plugins:
+    helm:
+      enabled: true
+      index: { from: published, path: index.yaml }
+      repository-url: https://example.org/charts/
+      charts-dir: charts
+      readme: README.md
+      browse:
+        enabled: true
+        path: .
+        catalog: charts/index.html
+        missing-readme: fallback
+      downloads:
+        enabled: true
+        title: Published downloads
+        versions: 0
+        selection: all
+    artifacthub:
+      enabled: true
+      metadata: { from: source, path: config/pages/artifacthub-repo.yml }
+      to: artifacthub-repo.yml
+      baseline: { from: published, path: artifacthub-repo.yml }
+      bootstrap: false

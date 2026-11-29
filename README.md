@@ -41,6 +41,7 @@ Like most modern [Go][go] projects the various executables are located within th
 its own README documenting how to use it. Here's a quick-reference list as an overview:
 
 - [`carto`][carto]: manage Kubernetes backbone components (Helm charts) with the Helm SDK
+- [`pager`][pager]: build and preview portable static websites with optional Helm and Artifact Hub plugins
 - [`plattr`][plattr]: create a platform cluster's provider credentials, volume encryption and DH parameter Secrets
 - [`ssolo`][ssolo]: set up Keycloak realms and the OIDC clients applications sign their users in with
 - [`steppa`][steppa]: create a private certificate authority for [Smallstep's step-ca][smallstep_certificates]
@@ -75,6 +76,7 @@ for more information. You may also use the linked contact details to reach out d
 [steppa]: cmd/steppa
 [plattr]: cmd/plattr
 [carto]: cmd/carto
+[pager]: docs/pager.md
 
 <!-- File references -->
 
