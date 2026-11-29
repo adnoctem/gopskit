@@ -1,3 +1,9 @@
+## [1.5.0](https://github.com/adnoctem/gopskit/compare/v1.4.1...v1.5.0) (2026-11-29)
+
+### Features
+
+* **pager:** build and preview portable static websites ([1abc2e0](https://github.com/adnoctem/gopskit/commit/1abc2e0ee91e5a76c8f0e019db1d45de333c54c7))
+
 ## [1.4.1](https://github.com/adnoctem/gopskit/compare/v1.4.0...v1.4.1) (2026-11-23)
 
 ### Bug Fixes
