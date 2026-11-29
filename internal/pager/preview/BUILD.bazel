@@ -1,0 +1,22 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "preview",
+    srcs = ["preview.go"],
+    importpath = "github.com/adnoctem/gopskit/internal/pager/preview",
+    visibility = ["//:__subpackages__"],
+    deps = ["//internal/pager/engine"],
+)
+
+alias(
+    name = "go_default_library",
+    actual = ":preview",
+    visibility = ["//:__subpackages__"],
+)
+
+go_test(
+    name = "preview_test",
+    srcs = ["preview_test.go"],
+    embed = [":preview"],
+    deps = ["//internal/pager/engine"],
+)

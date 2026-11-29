@@ -1,0 +1,35 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "plugins",
+    srcs = [
+        "artifacthub.go",
+        "helm.go",
+        "plugins.go",
+    ],
+    importpath = "github.com/adnoctem/gopskit/internal/pager/plugins",
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//internal/pager/engine",
+        "@com_github_google_uuid//:uuid",
+        "@com_github_masterminds_semver_v3//:semver",
+        "@in_gopkg_yaml_v3//:yaml_v3",
+    ],
+)
+
+alias(
+    name = "go_default_library",
+    actual = ":plugins",
+    visibility = ["//:__subpackages__"],
+)
+
+go_test(
+    name = "plugins_test",
+    srcs = ["plugins_test.go"],
+    data = glob(["testdata/**"]),
+    embed = [":plugins"],
+    deps = [
+        "//internal/pager/engine",
+        "@in_gopkg_yaml_v3//:yaml_v3",
+    ],
+)

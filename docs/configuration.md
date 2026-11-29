@@ -1,6 +1,6 @@
 # Configuring the gopskit CLIs
 
-Every flag of the gopskit CLIs - `carto`, `plattr`, `ssolo`, `steppa` and `waltr` - can also be set
+Every flag of the gopskit CLIs - `carto`, `pager`, `plattr`, `ssolo`, `steppa` and `waltr` - can also be set
 through the environment (where noted) or a configuration file, so repetitive administration - or a
 tool like Ansible - doesn't have to repeat the same flags on every call. Each CLI's own README in
 `cmd/<cli>/` documents its flags; this page describes what they share.
