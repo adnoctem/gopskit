@@ -35,6 +35,50 @@ manage PKI values using [`steppa`][steppa].
 bazel build //...
 ```
 
+## 🔏 Verifying a Release
+
+Releases after v1.5.0 are signed keylessly with [Sigstore][sigstore], by the release workflow itself; there is no
+signing key. Each release publishes `CHECKSUMS_SHA256.txt`, covering every tarball, and
+`CHECKSUMS_SHA256.txt.sigstore.json`, the [cosign][cosign] bundle that signs it. Verify the checksum file's
+signature, then the tarball against it:
+
+```shell
+base=https://github.com/adnoctem/gopskit/releases/latest/download
+curl -fsSLO "$base/carto_linux_amd64.tar.gz"
+curl -fsSLO "$base/CHECKSUMS_SHA256.txt"
+curl -fsSLO "$base/CHECKSUMS_SHA256.txt.sigstore.json"
+
+cosign verify-blob \
+  --bundle CHECKSUMS_SHA256.txt.sigstore.json \
+  --certificate-identity 'https://github.com/adnoctem/gopskit/.github/workflows/release.yaml@refs/heads/main' \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+  CHECKSUMS_SHA256.txt
+sha256sum -c --ignore-missing CHECKSUMS_SHA256.txt
+tar -xzf carto_linux_amd64.tar.gz
+```
+
+Each tarball also has a SLSA build provenance attestation, stored with GitHub, which names the commit and the
+workflow run that built it:
+
+```shell
+gh attestation verify carto_linux_amd64.tar.gz \
+  --repo adnoctem/gopskit \
+  --cert-identity 'https://github.com/adnoctem/gopskit/.github/workflows/release.yaml@refs/heads/main'
+```
+
+The [gopskit bridge][bridge] image is signed by digest, the multi-architecture index and each architecture's
+image alike:
+
+```shell
+cosign verify ghcr.io/adnoctem/gopskit-bridge@sha256:<digest> \
+  --certificate-identity 'https://github.com/adnoctem/gopskit/.github/workflows/release.yaml@refs/heads/main' \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com
+```
+
+The identity is the release workflow at the branch it ran on. Releases are cut from `main`; one made from `next`
+is signed as `https://github.com/adnoctem/gopskit/.github/workflows/release.yaml@refs/heads/next`, and verifies
+only with that identity. The [Security Policy][security_verifying] explains what each check proves.
+
 ## 🛠️ Tools
 
 Like most modern [Go][go] projects the various executables are located within the [cmd][cmd] directory, each with
@@ -82,6 +126,7 @@ for more information. You may also use the linked contact details to reach out d
 
 [license]: LICENSE
 [contributing]: docs/CONTRIBUTING.md
+[security_verifying]: docs/SECURITY.md#verifying-releases
 [configuration]: docs/configuration.md
 [bridge]: cmd/gopskit-bridge
 [authors]: .github/AUTHORS
@@ -105,4 +150,6 @@ for more information. You may also use the linked contact details to reach out d
 <!-- Third-party -->
 
 [renovate]: https://renovatebot.com/
+[sigstore]: https://www.sigstore.dev/
+[cosign]: https://github.com/sigstore/cosign
 [precommit]: https://pre-commit.com/

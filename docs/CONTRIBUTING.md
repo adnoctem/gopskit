@@ -46,6 +46,16 @@ for every build, in CI too, and reads everything it prints as stamp values.
 The release workflow installs the same pinned libsh release before semantic-release runs, taking the
 installer from that release's commit. Update both together when moving to a newer libsh.
 
+In the release workflow `scripts/release-create.sh` runs with `--sign`, which signs the checksum file keylessly
+with cosign into `CHECKSUMS_SHA256.txt.sigstore.json`. Keyless signing needs an OIDC identity, which is why
+`--sign` is for the workflow: run by hand, cosign would open a browser and sign as whoever logs in, which is not
+the identity users verify. Signing needs no secret: `id-token: write` is held by the three jobs that sign - the
+release job for the checksum file, the provenance job for the tarballs' attestations and the image job for the
+gopskit-bridge image - and `attestations: write` only by the provenance job. The cosign version is pinned as
+`COSIGN_VERSION` in the workflow, which Renovate updates. A signature or attestation made by hand does not carry
+the release workflow's identity; when the provenance job or the image signing failed, rerun that job from the
+release's workflow run, which signs under the same identity.
+
 Script names follow libsh's [nomenclature][libsh_nomenclature]: `<domain>-<verb>[-<object>].sh`.
 
 ## Commits
